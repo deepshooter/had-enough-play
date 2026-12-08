@@ -1,0 +1,94 @@
+.theme-slap #field {
+  container-type: size;
+  background: radial-gradient(ellipse at 50% 42%, #684980 0%, #402d53 36%, #1c1729 76%);
+  border-color: var(--edge);
+}
+.slap-studio {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+.slap-studio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(109deg, transparent 13%, #d8baff12 14%, transparent 21%),
+    linear-gradient(251deg, transparent 13%, #d8baff12 14%, transparent 21%),
+    repeating-linear-gradient(0deg, transparent 0 30px, #dab4ff09 31px);
+}
+.slap-frame {
+  position: relative;
+  width: min(69cqw, 65cqh, 450px);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.slap-frame::before,
+.slap-frame::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.slap-frame::before {
+  inset: -7%;
+  border: 1px solid #dcb8ff58;
+  box-shadow:
+    0 0 0 9px #19132444,
+    0 0 60px #cf8bff26;
+}
+.slap-frame::after {
+  inset: -5%;
+  border: 2px dashed #dab8ff23;
+  z-index: -1;
+}
+.slap-face {
+  width: 100%;
+  height: 100%;
+  border: 3px solid #e2cbf4;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 14px 32px #110c1f99;
+  background: var(--surface);
+  transform-origin: 50% 84%;
+}
+.slap-face canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.slap-hand {
+  position: absolute;
+  pointer-events: none;
+  width: 74%;
+  left: 50%;
+  top: 52%;
+  opacity: 0;
+  filter: drop-shadow(4px 9px 7px #1c112967);
+}
+.slap-word {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: -8%;
+  opacity: 0;
+  transform: rotate(var(--tilt, 0deg));
+  font: italic 1000 clamp(28px, 6cqw, 58px) / 1 Arial;
+  color: #ffedcd;
+  text-shadow:
+    2px 3px #34203e,
+    4px 5px #34203e;
+}
+.slap-hint {
+  position: absolute;
+  bottom: 5%;
+  color: #f0ddff;
+  font-size: clamp(12px, 2.5cqh, 16px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}

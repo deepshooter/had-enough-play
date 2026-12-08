@@ -1,0 +1,47 @@
+.gif-preview-button,
+#saveGif {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: inherit;
+  background: transparent;
+  font-weight: 700;
+  text-decoration: none;
+}
+.gif-preview-button {
+  margin: 6px;
+}
+#gifDialog {
+  width: min(440px, 94vw);
+  background: var(--surface);
+  color: var(--frost);
+  border-color: var(--edge);
+}
+#gifDialog::backdrop {
+  background: color-mix(in srgb, var(--glow) 80%, transparent);
+}
+#gifDialog .close {
+  color: inherit;
+}
+#gifPreview {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 60svh;
+  margin: 12px auto;
+  border-radius: 10px;
+}
+#gifStatus {
+  font-size: 14px;
+}
+.gif-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.gif-actions .primary {
+  width: auto;
+}

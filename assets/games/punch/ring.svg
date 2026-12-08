@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#1e171c"/><stop offset="1" stop-color="#45303a"/></linearGradient>
+ <linearGradient id="mat" x1="0" x2=".15" y2="1"><stop stop-color="#83676a"/><stop offset=".55" stop-color="#655058"/><stop offset="1" stop-color="#362c35"/></linearGradient>
+ <linearGradient id="pad"><stop stop-color="#291e24"/><stop offset=".35" stop-color="#b2776f"/><stop offset=".65" stop-color="#8a4c4d"/><stop offset="1" stop-color="#522d38"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#fff1c9" stop-opacity=".19"/><stop offset="1" stop-color="#fff1c9" stop-opacity="0"/></radialGradient>
+ <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><path d="m0 6 6-6 6 6-6 6Z" fill="none" stroke="#d9bdb5" stroke-opacity=".07"/></pattern>
+ <pattern id="grain" width="5" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".7" fill="#ffe9dc" fill-opacity=".13"/></pattern>
+</defs>
+<path fill="url(#wall)" d="M0 0h1200v720H0z"/><path fill="url(#mesh)" d="M0 0h1200v415H0z"/>
+<path fill="url(#mat)" d="m0 429 171-89h858l171 89v291H0z"/>
+<path d="m0 429 171-89h858l171 89M-80 720l251-380m1110 380-252-380" fill="none" stroke="#f1d5bd" stroke-opacity=".18" stroke-width="3"/>
+<g fill="none" stroke="#261a23" stroke-width="8">
+<path id="a" d="m-30 283 201-129q420 10 858 0l201 129"/><path id="b" d="m-30 337 201-126q420 8 858 0l201 126"/><path id="c" d="m-30 391 201-122q420 8 858 0l201 122"/>
+</g>
+<g fill="none" stroke-width="4" transform="translate(0 -3)"><use href="#a" stroke="#e86f64"/><use href="#b" stroke="#f8e0bf"/><use href="#c" stroke="#bc615d"/></g>
+<g fill="url(#pad)" stroke="#3f2a32" stroke-width="3"><rect x="160" y="127" width="20" height="211" rx="6"/><rect x="1020" y="127" width="20" height="211" rx="6"/></g>
+<path d="M0 345h1200v375H0z" fill="url(#grain)"/>
+<ellipse cx="230" cy="27" rx="280" ry="500" fill="url(#light)" transform="rotate(-28 230 27)"/><ellipse cx="996" cy="27" rx="280" ry="500" fill="url(#light)" transform="rotate(28 996 27)"/>
+<g fill="#fff2d7"><rect x="165" y="27" width="74" height="4" rx="2"/><rect x="961" y="27" width="74" height="4" rx="2"/></g>
+</svg>

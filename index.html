@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101e3b" />
+    <title>Had Enough? — Break arcade</title>
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/themes.css" />
+    <link rel="stylesheet" href="src/home/character.css" />
+    <link rel="stylesheet" href="src/home/landing.css" />
+    <link rel="stylesheet" href="src/arcade/lobby.css" />
+    <link rel="stylesheet" href="src/sharing/round-gif.css" />
+    <link rel="stylesheet" href="src/games/punch/game.css" />
+    <link rel="stylesheet" href="src/games/slap/game.css" />
+    <link rel="stylesheet" href="src/games/beep-beep/game.css" />
+    <link rel="stylesheet" href="src/games/toss/game.css" />
+  </head>
+  <body>
+    <main id="arena">
+      <header>
+        <a href="#home" id="homeLink" aria-label="Had Enough home"
+          ><b aria-hidden="true">✳</b><span>HAD ENOUGH?</span></a
+        >
+        <button id="sound" hidden aria-label="Game sound" aria-pressed="true" title="Mute sound">
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 9h4l5-4v14l-5-4H3z" />
+            <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13" />
+            <path class="mute-cross" d="m16 9 6 6m0-6-6 6" />
+          </svg>
+        </button>
+      </header>
+      <section id="home" class="screen">
+        <div class="hero">
+          <div class="home-poster">
+            <div class="poster-copy">
+              <h1>HAD<br /><em>ENOUGH?</em></h1>
+              <p class="poster-tagline"><strong>Ready to vent?</strong> Pick how you want to let it out.</p>
+            </div>
+            <div class="preview" aria-hidden="true">
+              <div class="sample">
+                <img class="mascot" src="assets/avatars/sparring-avatar.jpg" alt="" />
+                <span class="tag"></span>
+              </div>
+            </div>
+          </div>
+          <div class="home-setup">
+            <fieldset class="avatars" id="avatars">
+              <legend id="avatarLegend">Who comes closest?</legend>
+              <div class="gender">
+                <label
+                  ><input type="radio" name="group" value="male" checked /><span>Male</span></label
+                >
+                <label><input type="radio" name="group" value="female" /><span>Female</span></label>
+              </div>
+              <div class="portraits" id="male-portraits">
+                <label
+                  ><input
+                    type="radio"
+                    name="male-avatar"
+                    value="sparring-avatar.jpg"
+                    checked
+                  /><span><img src="assets/avatars/sparring-avatar.jpg" alt="" />Arjun</span></label
+                >
+                <label
+                  ><input type="radio" name="male-avatar" value="veer.jpg" /><span
+                    ><img src="assets/avatars/veer.jpg" alt="" />Veer</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="male-avatar" value="kai.jpg" /><span
+                    ><img src="assets/avatars/kai.jpg" alt="" />Kai</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="male-avatar" value="kabir.jpg" /><span
+                    ><img src="assets/avatars/kabir.jpg" alt="" />Kabir</span
+                  ></label
+                >
+              </div>
+              <div class="portraits" id="female-portraits">
+                <label
+                  ><input
+                    type="radio"
+                    name="female-avatar"
+                    value="female-sparring-avatar.jpg"
+                    checked
+                  /><span
+                    ><img src="assets/avatars/female-sparring-avatar.jpg" alt="" />Anaya</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="female-avatar" value="tara.jpg" /><span
+                    ><img src="assets/avatars/tara.jpg" alt="" />Tara</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="female-avatar" value="hana.jpg" /><span
+                    ><img src="assets/avatars/hana.jpg" alt="" />Hana</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="female-avatar" value="riya.jpg" /><span
+                    ><img src="assets/avatars/riya.jpg" alt="" />Riya</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+            <div class="setup-actions">
+              <button class="primary" id="chooseGame">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 6h8c3 0 4.2 2.3 4.8 5.3l.9 4.6c.6 3-1.8 4.4-3.8 2.5L15.4 16H8.6l-2.5 2.4c-2 1.9-4.4.5-3.8-2.5l.9-4.6C3.8 8.3 5 6 8 6Z"/>
+                  <path d="M8 9v4m-2-2h4"/>
+                  <circle cx="15" cy="12" r="1" fill="currentColor" stroke="none"/>
+                  <circle cx="18" cy="10" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                Pick your move
+              </button>
+              <button class="edit" id="edit">Have someone in mind?</button>
+            </div>
+          </div>
+          <button class="home-note" id="aboutGame" type="button" aria-haspopup="dialog" aria-controls="aboutDialog">A note before you play</button>
+        </div>
+      </section>
+      <section id="lobby" class="screen" hidden>
+        <div class="arcade">
+          <div class="arcade-heading">
+            <h2 tabindex="-1" id="lobbyTitle">What’s your move?</h2>
+            <a href="#home" class="character-link"
+              ><img id="lobbyPortrait" alt="" /><span id="lobbyName"></span
+              ><small>Change character</small></a
+            >
+          </div>
+          <div class="game-grid" id="gameGrid"></div>
+        </div>
+      </section>
+      <section id="brief" class="screen" hidden>
+        <div class="brief-layout">
+          <div class="brief-copy">
+            <a class="games-back" href="#games">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="1" y="1" width="5.5" height="5.5" rx="1.2"/>
+                <rect x="9.5" y="1" width="5.5" height="5.5" rx="1.2"/>
+                <rect x="1" y="9.5" width="5.5" height="5.5" rx="1.2"/>
+                <rect x="9.5" y="9.5" width="5.5" height="5.5" rx="1.2"/>
+              </svg>
+              Pick another move
+            </a>
+            <h2 id="briefTitle" tabindex="-1"></h2>
+            <p id="briefDescription"></p>
+            <div class="keyboard-guide">
+              <strong>Keyboard controls</strong>
+              <span id="briefKeyboard"></span>
+            </div>
+            <label class="beep-beep-word"
+              >Word to throw (optional)
+              <input
+                id="beepBeepWord"
+                type="text"
+                maxlength="24"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Leave blank for random symbols"
+              />
+            </label>
+            <button class="primary" id="play">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="14" r="8"/>
+                <path d="M10 2h4m-2 0v4m6.5 2 1.5-1.5M12 14l3-3"/>
+              </svg>
+              <span id="playLabel"></span>
+            </button>
+            <a class="primary preview-return" id="returnGames" href="#games"
+              >Choose another game ↗</a
+            >
+          </div>
+          <div class="scene-preview" id="scenePreview" aria-hidden="true">
+            <div class="scene-halo"></div>
+            <img id="briefPortrait" alt="" /><span id="sceneProp"></span>
+            <span id="briefName"></span>
+          </div>
+        </div>
+      </section>
+      <section id="game" hidden>
+        <div class="hud">
+          <div><small id="scoreLabel">HITS</small><strong id="score">00</strong></div>
+          <div class="clock"><small>TIME LEFT</small><strong id="time">30s</strong></div>
+        </div>
+        <div class="track"><i id="bar"></i></div>
+        <div id="field" tabindex="0" aria-label="Game playfield"></div>
+      </section>
+      <section id="finish" class="screen" hidden>
+        <div class="result">
+          <small>ROUND COMPLETE</small>
+          <h2>Time’s up!</h2>
+          <strong id="total"></strong>
+          <p id="summary"></p>
+          <button class="primary" id="again">Play again <span>↗</span></button
+          ><button class="gif-preview-button" id="makeGif">Preview round GIF ↗</button
+          ><button class="edit" id="back">Pick another move</button>
+        </div>
+      </section>
+      <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+        <form method="dialog">
+          <div class="note-heading">
+            <h2 id="aboutTitle" tabindex="-1" autofocus>A note before you play</h2>
+            <button class="close" aria-label="Close note">×</button>
+          </div>
+          <div class="note-copy">
+            <p>Some days you come home still thinking about a comment at work or an argument with family.
+              You might feel angry, anxious, or low, even if nobody around you can tell.</p>
+            <p>We made Had Enough? for those moments when you wish you could let off a little steam.
+              Pick a character, give yourself a playful 30-second break, and see how you feel when the round ends.</p>
+            <p class="note-aside">If you’ve been feeling anxious or depressed for a while, you deserve
+              support beyond a game. It’s okay to tell someone you trust how things have really been.</p>
+            <button class="note-done">Got it</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog id="setup" aria-labelledby="setupTitle">
+        <form method="dialog">
+          <div class="modal-head">
+            <h2 id="setupTitle">Your target</h2>
+            <button aria-label="Close" class="close">×</button>
+          </div>
+          <div class="mini">
+            <img
+              class="mascot"
+              src="assets/avatars/sparring-avatar.jpg"
+              alt="Target preview"
+            /><span class="tag"></span>
+          </div>
+          <label for="label">Name <small>Optional</small></label
+          ><input
+            id="label"
+            maxlength="20"
+            placeholder="e.g. Monday meetings"
+            autocomplete="off"
+          /><label for="file">Photo <small>Optional</small></label
+          ><input id="file" type="file" accept="image/*" />
+          <p id="privacy">Your photo stays in this browser.</p>
+          <button class="primary">Done <span>✓</span></button
+          ><button type="button" class="edit" id="reset">Reset photo and name</button>
+        </form>
+      </dialog>
+      <div id="announce" role="status" class="sr"></div>
+      <dialog id="gifDialog" aria-labelledby="gifTitle">
+        <div class="modal-head">
+          <h2 id="gifTitle">Your round GIF</h2>
+          <button class="close" id="closeGif" aria-label="Close GIF preview">×</button>
+        </div>
+        <img id="gifPreview" hidden alt="Animated round highlight" />
+        <p id="gifStatus" role="status"></p>
+        <div class="gif-actions">
+          <button id="shareGif" class="primary" hidden>Share GIF</button
+          ><a id="saveGif" hidden download="had-enough-round.gif">Save GIF ↓</a>
+        </div>
+      </dialog>
+    </main>
+    <script src="vendor/gifenc/gifenc.js"></script>
+    <script src="src/sharing/embedded-portraits.js"></script>
+    <script src="src/sharing/embedded-punch-glove.js"></script>
+    <script src="src/sharing/embedded-slap-hand.js"></script>
+    <script src="src/arcade/ui.js"></script>
+    <script src="src/arcade/audio.js"></script>
+    <script src="src/home/character.js"></script>
+    <script src="src/arcade/callouts.js"></script>
+    <script src="src/games/punch/game.js"></script>
+    <script src="src/games/slap/game.js"></script>
+    <script src="src/games/beep-beep/game.js"></script>
+    <script src="assets/games/toss/props.js"></script>
+    <script src="src/games/toss/audio.js"></script>
+    <script src="src/games/toss/game.js"></script>
+    <script src="src/arcade/catalog.js"></script>
+    <script src="src/sharing/round-gif.js"></script>
+    <script src="src/arcade/round.js"></script>
+    <script src="src/arcade/navigation.js"></script>
+  </body>
+</html>

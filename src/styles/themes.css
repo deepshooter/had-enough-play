@@ -1,0 +1,61 @@
+/* Mode tokens also tint the corresponding lobby tile without tinting the lobby. */
+:root {
+  --night: #0b152b;
+  --surface: #152b4b;
+  --glow: #294978;
+  --edge: #597598;
+  --muted: #c5d7eb;
+  --highlight: #dcefff;
+}
+.theme-punch {
+  --night: #1d1016;
+  --surface: #351c25;
+  --glow: #652b37;
+  --edge: #995259;
+  --accent: #ff957f;
+  --muted: #edcfc7;
+  --highlight: #fff0ce;
+  --wash: #ff9b83;
+  --deep: #833441;
+  --frost: #fff4ed;
+  --ink: #2e1218;
+}
+.theme-slap {
+  --night: #1b142c;
+  --surface: #322341;
+  --glow: #553672;
+  --edge: #8769a1;
+  --accent: #d7b4ff;
+  --muted: #e1d2eb;
+  --highlight: #f4e7ff;
+  --wash: #d7b4ff;
+  --deep: #79579a;
+  --frost: #fbf4ff;
+  --ink: #241431;
+}
+.theme-beep-beep {
+  --night: #241e26;
+  --surface: #352b34;
+  --glow: #62424d;
+  --edge: #927478;
+  --accent: #c1fb50;
+  --muted: #e2d4c1;
+  --highlight: #f4e8c9;
+  --wash: #f76687;
+  --deep: #80364d;
+  --frost: #fff8ec;
+  --ink: #251e28;
+}
+.theme-toss {
+  --night: #22180e;
+  --surface: #392915;
+  --glow: #634420;
+  --edge: #937144;
+  --accent: #ffd178;
+  --muted: #e9d8b7;
+  --highlight: #fff2cf;
+  --wash: #ffd178;
+  --deep: #986b33;
+  --frost: #fff9e9;
+  --ink: #31200f;
+}

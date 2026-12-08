@@ -1,0 +1,106 @@
+/* The ropes sit behind the interactive surface so aim is consistent at every depth. */
+.theme-punch #field {
+  background: var(--surface) url('../../../assets/games/punch/ring.svg') center/100% 100% no-repeat;
+}
+.target .mascot {
+  filter: drop-shadow(3px 9px 3px #091b3c70);
+}
+.target .mascot.custom {
+  border-color: var(--highlight);
+  box-shadow: 2px 4px var(--night);
+}
+.target {
+  cursor: crosshair;
+}
+.impact {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  width: 134px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+.impact-word {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  color: var(--ink);
+  font:
+    italic 1000 27px/0.9 'Arial Black',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.07em;
+  -webkit-text-stroke: 2px var(--burst, #8fd6ff);
+  paint-order: stroke fill;
+  filter: drop-shadow(2px 4px 0 #0d203f);
+  transform: rotate(-8deg);
+}
+.impact-word::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--burst, #8fd6ff);
+  clip-path: polygon(
+    0 45%,
+    20% 35%,
+    12% 15%,
+    35% 24%,
+    40% 1%,
+    52% 20%,
+    72% 0,
+    70% 22%,
+    96% 10%,
+    85% 36%,
+    100% 40%,
+    86% 55%,
+    99% 72%,
+    77% 70%,
+    78% 95%,
+    61% 80%,
+    48% 100%,
+    39% 79%,
+    17% 94%,
+    22% 72%,
+    1% 76%,
+    13% 58%
+  );
+}
+.impact small {
+  position: absolute;
+  bottom: -4px;
+  right: 4px;
+  padding: 3px 7px;
+  background: var(--night);
+  color: var(--frost);
+  border-radius: 4px;
+}
+.striker {
+  position: absolute;
+  width: clamp(44px, 7vw, 82px);
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(2px 4px 1px #091a3955);
+}
+@media (max-width: 680px) {
+  #game {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .impact {
+    width: 106px;
+    height: 70px;
+  }
+  .impact-word {
+    font-size: 23px;
+  }
+}
+.theme-punch #field .mascot {
+  border-color: var(--highlight);
+  box-shadow: 0 3px 0 var(--night);
+}

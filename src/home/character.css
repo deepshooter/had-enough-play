@@ -1,0 +1,40 @@
+.mascot:not(.custom) {
+  width: 84%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #dcf1ff;
+  box-shadow: 0 3px 0 #203e6c;
+}
+.mini .mascot:not(.custom) {
+  width: 78%;
+}
+
+.avatars {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 24px;
+  align-items: center;
+}
+.avatars legend { padding: 0 0 10px; font-weight: 750; }
+.avatars label { position: relative; display: block; margin: 0; cursor: pointer; }
+.avatars input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.avatars input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+.gender { display: flex; align-self: center; padding: 3px; border: 1px solid #46617e; border-radius: 12px; background: #0b192a; }
+.gender span { display: grid; place-items: center; padding: 0 12px; min-height: 40px; border-radius: 8px; font-size: 14px; color: #cfdef0; }
+.gender input:checked + span { background: #cfebff; color: #0d2942; font-weight: 700; }
+.portraits { display: none; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.gender:has([value='male']:checked) ~ #male-portraits,
+.gender:has([value='female']:checked) ~ #female-portraits { display: grid; }
+.portraits span { display: grid; place-items: center; gap: 5px; padding: 5px 4px; border: 1px solid transparent; border-radius: 10px; font: 600 12px/1.2 Arial,sans-serif; color: #c3d2e3; }
+.portraits img { width: 43px; height: 43px; max-width: 100%; border-radius: 8px; object-fit: cover; }
+.portraits input:checked + span { border-color: #a7dcff; background: #203c55; color: white; }
+@media(max-width: 800px) {
+  .avatars { display: block; }
+  .gender { width: fit-content; margin-bottom: 8px; }
+}
