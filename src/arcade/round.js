@@ -63,6 +63,7 @@ const rounds = (() => {
     }
     function finish() {
       if (!active) return;
+      const stickerPhoto = session.captureStickerPhoto?.();
       stop();
       roundGif.setRound({
         gameId: game.id,
@@ -73,7 +74,7 @@ const rounds = (() => {
         word: callouts.last,
         slap: session.lastSlap,
         tosses: session.previewTosses,
-        stickers: session.previewStickers,
+        stickerPhoto,
       });
       showScreen('finish');
 

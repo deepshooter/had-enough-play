@@ -116,6 +116,7 @@ function createTossRound({ field, character, score }) {
   const marks = target.querySelector('canvas').getContext('2d');
   target.querySelector('img').src = character.source;
   let selected = 0;
+  const previewTosses = [];
   const freshMarks = [];
   const settled = document.createElement('canvas');
   settled.width = settled.height = 400;
@@ -164,6 +165,7 @@ function createTossRound({ field, character, score }) {
     const rect = target.getBoundingClientRect();
     const x = event.detail ? (event.clientX - rect.left) / rect.width : 0.5;
     const y = event.detail ? (event.clientY - rect.top) / rect.height : 0.5;
+    previewTosses.push({ prop, x, y });
     const origin = tray.children[selected].getBoundingClientRect();
     const sprite = new Image();
     sprite.className = 'toss-projectile';
@@ -226,18 +228,7 @@ function createTossRound({ field, character, score }) {
   };
   target.focus({ preventScroll: true });
   return {
-    get previewTosses() {
-      if (!score.hits) return [];
-      const [tomato, egg, slipper, shoe] = tossProps;
-      return [
-        { prop: tomato, x: 0.3, y: 0.59 },
-        { prop: egg, x: 0.68, y: 0.58 },
-        { prop: slipper, x: 0.38, y: 0.33 },
-        { prop: tomato, x: 0.68, y: 0.32 },
-        { prop: egg, x: 0.47, y: 0.72 },
-        { prop: shoe, x: 0.53, y: 0.46 },
-      ];
-    },
+    previewTosses,
     update,
     dispose() {
       booth.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());

@@ -7,7 +7,6 @@ function createBeepBeepRound({ field, character, score, callouts }) {
     { name: 'Double', pulses: 2, angle: 0 },
     { name: 'Burst', pulses: 4, angle: 10 },
   ];
-  const previewStickers = [];
   const customWord = $('beepBeepWord').value.trim();
   const sheet = document.createElement('div');
   sheet.className = 'beep-beep-sheet';
@@ -47,7 +46,6 @@ function createBeepBeepRound({ field, character, score, callouts }) {
     if (!score.recordHit()) return;
     const pad = pads[index];
     const word = callouts.drawWord('beep-beep', score.hits % 2 === 0 ? customWord : '');
-    if (previewStickers.length < 6) previewStickers.push(word);
     sound.beepBeep(pad.pulses);
     lightPad(consoleRow.children[index]);
     const bubble = document.createElement('span');
@@ -108,7 +106,41 @@ function createBeepBeepRound({ field, character, score, callouts }) {
   }
   document.addEventListener('keydown', shortcut);
   return {
-    previewStickers,
+    captureStickerPhoto() {
+      const photo = stickers.parentElement;
+      const img = photo.querySelector('img');
+      const labels = Array.from(stickers.children, bubble => {
+        const style = getComputedStyle(bubble);
+        const width = bubble.offsetWidth, height = bubble.offsetHeight;
+        const x = parseFloat(bubble.style.left) / 100;
+        const y = parseFloat(bubble.style.top) / 100;
+        // Read the browser's line breaks, including custom words that wrap on mobile.
+        const node = bubble.firstChild;
+        const range = document.createRange();
+        const lines = [];
+        let start = 0;
+        for (let end = 1; end <= node.length; end++) {
+          range.setStart(node, start);
+          range.setEnd(node, end);
+          if (range.getClientRects().length > 1) {
+            lines.push(node.data.slice(start, end - 1).trim());
+            start = end - 1;
+          }
+        }
+        lines.push(node.data.slice(start).trim());
+        return {
+          x: stickers.offsetLeft + x * (stickers.clientWidth - width),
+          y: stickers.offsetTop + y * (stickers.clientHeight - height),
+          width, height, lines, fontSize: parseFloat(style.fontSize),
+          angle: parseFloat(bubble.style.rotate) * Math.PI / 180,
+        };
+      });
+      return {
+        width: photo.offsetWidth, height: photo.offsetHeight,
+        inset: img.offsetLeft, imageWidth: img.offsetWidth, imageHeight: img.offsetHeight,
+        labels,
+      };
+    },
     update() {},
     dispose() {
       document.removeEventListener('keydown', shortcut);

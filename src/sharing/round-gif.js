@@ -59,36 +59,53 @@ const roundGif = (() => {
     $('saveGif').removeAttribute('href');
   }
 
-  const stickerLandings = [
-    [184, 290, -0.14], [348, 323, 0.09], [221, 195, -0.06],
-    [348, 237, 0.12], [193, 375, -0.10], [310, 401, 0.06],
-  ];
+  // Keep earlier hits on the photo while replaying the last six at a readable pace.
+  function replayIndex(index, count) {
+    return index - Math.max(0, count - 6);
+  }
 
-  function drawStickers(ctx, stickers, colors, time) {
-    stickers.forEach((word, index) => {
-      const elapsed = time - (0.15 + index * 0.4);
-      if (elapsed < 0) return;
-      const flight = Math.max(0, 1 - elapsed / 0.3) ** 2;
-      const [x, y, tilt] = stickerLandings[index];
-      const launchX = index % 2 === 0 ? -65 : width + 65;
+  function drawStickerPhoto(ctx, portrait, photo, colors, time) {
+    ctx.save();
+    ctx.translate(270, 300);
+    ctx.rotate(-7 * Math.PI / 180);
+    const scale = Math.min(312 / photo.width, 352 / photo.height);
+    ctx.scale(scale, scale);
+    ctx.translate(-photo.width / 2, -photo.height / 2);
+    ctx.fillStyle = colors.ink;
+    ctx.fillRect(6, 7, photo.width, photo.height);
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, photo.width, photo.height);
+    const fit = Math.max(photo.imageWidth / portrait.naturalWidth, photo.imageHeight / portrait.naturalHeight);
+    const sw = photo.imageWidth / fit, sh = photo.imageHeight / fit;
+    ctx.drawImage(portrait, (portrait.naturalWidth - sw) / 2, (portrait.naturalHeight - sh) / 2,
+      sw, sh, photo.inset, photo.inset, photo.imageWidth, photo.imageHeight);
+    const count = photo.labels.length;
+    const leading = Math.max(0, count - 6);
+    const visible = Math.min(count, leading + Math.max(0, 1 + Math.floor((time - 0.15) / 0.4)));
+    for (let i = 0; i < visible; i++) {
+      const label = photo.labels[i];
+      const newest = i === visible - 1;
+      const index = replayIndex(i, count);
+      const flight = index < 0 ? 0 : Math.max(0, 1 - (time - 0.15 - index * 0.4) / 0.3) ** 2;
       ctx.save();
-      ctx.translate(x + (launchX - x) * flight, y + (470 - y) * flight);
-      ctx.rotate(tilt * (1 + flight * 3));
-      ctx.font = 'bold 22px monospace';
+      ctx.translate(label.x, label.y + flight * (photo.height - label.y));
+      ctx.rotate(label.angle);
+      const size = newest ? 1 : 0.83;
+      ctx.scale(size, size);
+      ctx.fillStyle = colors.ink;
+      ctx.fillRect(2, 3, label.width, label.height);
+      ctx.fillRect(0, 0, label.width, label.height);
+      ctx.fillStyle = newest ? colors.accent : '#c6b8dc';
+      ctx.fillRect(2, 2, label.width - 4, label.height - 4);
+      ctx.fillStyle = colors.ink;
+      ctx.font = '900 ' + label.fontSize + 'px monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      const labelWidth = Math.min(145, ctx.measureText(word).width) + 18;
-      ctx.fillStyle = colors.ink;
-      ctx.fillRect(-labelWidth / 2 + 3, -15 + 4, labelWidth, 32);
-      ctx.fillStyle = colors.accent;
-      ctx.fillRect(-labelWidth / 2, -15, labelWidth, 32);
-      ctx.strokeStyle = colors.ink;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(-labelWidth / 2, -15, labelWidth, 32);
-      ctx.fillStyle = colors.ink;
-      ctx.fillText(word, 0, 1, labelWidth - 18);
+      label.lines.forEach((line, row) => ctx.fillText(line, label.width / 2,
+        label.height / 2 + (row - (label.lines.length - 1) / 2) * label.fontSize));
       ctx.restore();
-    });
+    }
+    ctx.restore();
   }
 
   // Five tapered ink shapes, each used once per scored Punch recap.
@@ -126,8 +143,9 @@ const roundGif = (() => {
     }
   }
 
-  function tossLandingTime(index) {
-    return 0.5 + index * 0.46;
+  function tossLandingTime(index, count) {
+    const replay = replayIndex(index, count);
+    return replay < 0 ? -Infinity : 0.5 + replay * 0.46;
   }
 
   function draw(ctx, portrait, result, time, prop, tossImages) {
@@ -162,42 +180,46 @@ const roundGif = (() => {
 
     const impact = result.hits > 0 && time >= 1 && time < 2.35;
     const elapsed = Math.max(0, time - 1);
-    const recoil = impact && !result.stickers && !result.tosses ? Math.sin(elapsed * 18) * Math.exp(-elapsed * 4) : 0;
+    const recoil = impact && !result.stickerPhoto && !result.tosses ? Math.sin(elapsed * 18) * Math.exp(-elapsed * 4) : 0;
     const direction = result.slap?.x > 0.5 ? -1 : 1;
-    ctx.save();
-    ctx.translate(270 + direction * recoil * 20, 300 + Math.sin(time * 3) * 2);
-    ctx.rotate(direction * recoil * 0.15);
-    circle(4, 8, 162, colors.night);
-    circle(0, 0, 162, colors.accent);
-    ctx.beginPath();
-    ctx.arc(0, 0, 156, 0, Math.PI * 2);
-    ctx.clip();
-    const crop = Math.min(portrait.naturalWidth, portrait.naturalHeight);
-    ctx.drawImage(
-      portrait,
-      (portrait.naturalWidth - crop) / 2,
-      (portrait.naturalHeight - crop) / 2,
-      crop,
-      crop,
-      -156,
-      -156,
-      312,
-      312,
-    );
-    result.tosses?.forEach(({ prop, x, y }, index) => {
-      const age = time - tossLandingTime(index);
-      if (age >= 0) drawTossMark(ctx, prop, (x - 0.5) * 312, (y - 0.5) * 312, 38, Math.min(1, age / 0.48));
-    });
-    if (result.scars) drawPunchScars(ctx, result.scars);
-    if (result.slap && time >= 1) {
-      ctx.translate(-156, -156);
-      const cheek = result.slap;
-      const opacity = cheek.intensity * (1 - 0.2 * Math.min(elapsed, 1));
-      drawCheekFlush(ctx, 312, cheek, opacity);
-      drawCheekFlush(ctx, 312, { x: 1 - cheek.x, y: cheek.y + 0.03 }, opacity);
-      drawCheekFlush(ctx, 312, { x: 0.5, y: 0.32 }, opacity);
+    if (result.stickerPhoto) {
+      drawStickerPhoto(ctx, portrait, result.stickerPhoto, colors, time);
+    } else {
+      ctx.save();
+      ctx.translate(270 + direction * recoil * 20, 300 + Math.sin(time * 3) * 2);
+      ctx.rotate(direction * recoil * 0.15);
+      circle(4, 8, 162, colors.night);
+      circle(0, 0, 162, colors.accent);
+      ctx.beginPath();
+      ctx.arc(0, 0, 156, 0, Math.PI * 2);
+      ctx.clip();
+      const crop = Math.min(portrait.naturalWidth, portrait.naturalHeight);
+      ctx.drawImage(
+        portrait,
+        (portrait.naturalWidth - crop) / 2,
+        (portrait.naturalHeight - crop) / 2,
+        crop,
+        crop,
+        -156,
+        -156,
+        312,
+        312,
+      );
+      result.tosses?.forEach(({ prop, x, y }, index) => {
+        const age = time - tossLandingTime(index, result.tosses.length);
+        if (age >= 0) drawTossMark(ctx, prop, (x - 0.5) * 312, (y - 0.5) * 312, 312 * 48 / 400, Math.min(1, age / 0.48));
+      });
+      if (result.scars) drawPunchScars(ctx, result.scars);
+      if (result.slap && time >= 1) {
+        ctx.translate(-156, -156);
+        const cheek = result.slap;
+        const opacity = cheek.intensity * (1 - 0.2 * Math.min(elapsed, 1));
+        drawCheekFlush(ctx, 312, cheek, opacity);
+        drawCheekFlush(ctx, 312, { x: 1 - cheek.x, y: cheek.y + 0.03 }, opacity);
+        drawCheekFlush(ctx, 312, { x: 0.5, y: 0.32 }, opacity);
+      }
+      ctx.restore();
     }
-    ctx.restore();
 
     if (result.slap && time >= 0.6 && time < 1.4) {
       // The palm reaches the recorded cheek at one second, then follows through.
@@ -223,7 +245,7 @@ const roundGif = (() => {
     }
     if (result.tosses) {
       result.tosses.forEach(({ prop, x, y }, index) => {
-        const age = time - tossLandingTime(index);
+        const age = time - tossLandingTime(index, result.tosses.length);
         if (age < -0.4 || age >= 0.54 || (prop.splashes && age >= 0)) return;
         const endX = 114 + x * 312;
         const endY = 144 + y * 312;
@@ -247,9 +269,7 @@ const roundGif = (() => {
         ctx.drawImage(image, -w / 2, -h / 2, w, h);
         ctx.restore();
       });
-    } else if (result.stickers) {
-      drawStickers(ctx, result.stickers, colors, time);
-    } else if (impact) {
+    } else if (impact && !result.stickerPhoto) {
       ctx.save();
       ctx.translate(410, 202);
       ctx.rotate(-0.12);
@@ -314,7 +334,7 @@ const roundGif = (() => {
     ctx.imageSmoothingQuality = 'high';
     const encoder = gifenc.GIFEncoder();
     // Sample the impact frame so the global palette includes portrait and burst colors.
-    draw(ctx, portrait, result, prop ? 1.2 : 1.3, prop, tossImages);
+    draw(ctx, portrait, result, result.stickerPhoto || result.tosses ? 3.5 : 1.2, prop, tossImages);
     // Include all thrown props in the global GIF palette, even between flights.
     let sampleX = 0;
     for (const image of tossImages.values()) {
